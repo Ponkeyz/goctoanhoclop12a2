@@ -1,1 +1,1132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#235ba4">
+  <title>Giới thiệu nhóm Tin học 12A2 | Nhóm 6</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192942;
+      --muted: #63748d;
+      --blue: #235ba4;
+      --blue-deep: #163b77;
+      --blue-soft: #eef4ff;
+      --red: #d74755;
+      --green: #11865b;
+      --green-soft: #effaf5;
+      --line: #e0e8f3;
+      --paper: #fff;
+      --page: #f1f5fb;
+      --shadow: 0 16px 42px rgb(34 62 105 / 9%);
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 8% 5%, rgb(206 223 255 / 55%), transparent 32rem),
+        radial-gradient(ellipse at 95% 35%, rgb(209 244 232 / 55%), transparent 28rem),
+        var(--page);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      box-shadow: 0 1px 0 rgb(27 56 98 / 7%);
+    }
+
+    .topbar-inner {
+      display: flex;
+      width: min(100% - 40px, 1100px);
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue-deep);
+      font-size: .93rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #4384dc, #235ba4);
+      box-shadow: 0 5px 12px rgb(35 91 164 / 22%);
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #53637b;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--blue);
+    }
+
+    .page-wrap {
+      width: min(100% - 40px, 1100px);
+      margin: 30px auto 24px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 380px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 20px;
+      overflow: hidden;
+      padding: 42px clamp(30px, 6vw, 68px);
+      border-radius: 28px;
+      background: linear-gradient(125deg, #183d7b 0%, #245ba5 56%, #3678bb 100%);
+      box-shadow: 0 24px 60px rgb(25 68 127 / 22%);
+      color: #fff;
+      animation: enter-up .7s both;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -190px;
+      right: -70px;
+      width: 430px;
+      height: 430px;
+      box-shadow: 0 0 0 32px rgb(255 255 255 / 4%), 0 0 0 70px rgb(255 255 255 / 3%);
+    }
+
+    .hero::after {
+      right: 28%;
+      bottom: -230px;
+      width: 330px;
+      height: 330px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 530px;
+      animation: enter-up .7s .12s both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 17px;
+      padding: 7px 12px;
+      border: 1px solid rgb(255 255 255 / 26%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      color: #e5efff;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #87e5be;
+      box-shadow: 0 0 12px #87e5be;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero h1 {
+      max-width: 560px;
+      margin-bottom: 14px;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .hero-copy > p {
+      max-width: 480px;
+      margin-bottom: 24px;
+      color: #dce8ff;
+      font-size: 1.02rem;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgb(9 34 74 / 18%);
+      color: var(--blue-deep);
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .hero-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgb(9 34 74 / 23%);
+    }
+
+    .hero-link span {
+      font-size: 1.1rem;
+    }
+
+    .hero-art {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 270px;
+      place-items: center;
+      animation: enter-up .8s .2s both;
+    }
+
+    .hero-art svg {
+      width: min(100%, 390px);
+      overflow: visible;
+      filter: drop-shadow(0 18px 20px rgb(10 31 67 / 20%));
+    }
+
+    .float-art {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .float-art-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float 6.5s ease-in-out -1.3s infinite;
+    }
+
+    .twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .topic {
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid rgb(215 226 240 / 85%);
+      border-radius: 20px;
+      background: rgb(255 255 255 / 94%);
+      box-shadow: var(--shadow);
+      animation: enter-up .65s both;
+    }
+
+    .topic:nth-child(1) {
+      animation-delay: .08s;
+    }
+
+    .topic:nth-child(2) {
+      animation-delay: .16s;
+    }
+
+    .topic:nth-child(3) {
+      animation-delay: .24s;
+    }
+
+    .topic:nth-child(4) {
+      animation-delay: .32s;
+    }
+
+    .topic h2 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 18px;
+      color: var(--blue-deep);
+      font-size: 1.05rem;
+      letter-spacing: -.01em;
+    }
+
+    .topic-number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #dce8fb;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: .81rem;
+      font-weight: 850;
+    }
+
+    .intro-card {
+      display: flex;
+      min-height: 168px;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 90% 13%, rgb(203 221 255 / 48%), transparent 8rem),
+        #fff;
+    }
+
+    .intro-message {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .intro-highlight {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--red);
+      font-size: .93rem;
+      font-weight: 800;
+      letter-spacing: .035em;
+    }
+
+    .member-card {
+      grid-row: span 2;
+    }
+
+    .member-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin: 0;
+      padding: 12px;
+      border: 1px solid #dbe6f4;
+      border-radius: 13px;
+      background: #fbfdff;
+      counter-reset: member;
+      list-style: none;
+    }
+
+    .member-list li {
+      display: flex;
+      flex-wrap: wrap;
+      min-width: 0;
+      align-items: center;
+      gap: 9px;
+      color: #245cc3;
+      font-size: .87rem;
+    }
+
+    .member-list li:nth-child(odd) {
+      color: var(--red);
+    }
+
+    .member-name {
+      font-weight: 750;
+    }
+
+    .member-role {
+      margin-left: auto;
+      padding: 3px 8px;
+      border: 1px solid #e2e9f2;
+      border-radius: 999px;
+      background: #fff;
+      color: #65758b;
+      font-size: .72rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .member-list li::before {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 8px;
+      background: #edf3ff;
+      color: #245cc3;
+      content: counter(member);
+      counter-increment: member;
+      font-size: .74rem;
+      font-weight: 800;
+    }
+
+    .member-list li:nth-child(odd)::before {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .list-label {
+      margin: 17px 0 8px;
+      color: var(--blue-deep);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .035em;
+    }
+
+    .group-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 26px;
+      margin: 0;
+      padding-left: 23px;
+      color: #52627a;
+      font-size: .84rem;
+    }
+
+    .group-bullets li::marker {
+      color: var(--green);
+    }
+
+    .color-samples {
+      display: grid;
+      gap: 12px;
+    }
+
+    .color-line {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #52627a;
+      font-size: .9rem;
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px currentColor;
+      opacity: .85;
+    }
+
+    .red-text {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .blue-text {
+      color: #245cc3;
+      font-weight: 700;
+    }
+
+    .red-text .color-dot {
+      background: var(--red);
+    }
+
+    .blue-text .color-dot {
+      background: #245cc3;
+    }
+
+    .math-topic {
+      grid-column: 1 / -1;
+      border-color: #cfe9dc;
+      background:
+        radial-gradient(circle at 98% 0, rgb(220 247 235 / 75%), transparent 19rem),
+        #fff;
+    }
+
+    .math-topic h2 .topic-number {
+      border-color: #ccebdd;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .math-intro {
+      margin: -7px 0 18px 45px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .math-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+      gap: 16px;
+    }
+
+    .solver-card,
+    .ellipse-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #c5e6d5;
+      border-radius: 16px;
+      background: var(--green-soft);
+    }
+
+    .math-label {
+      margin: 0 0 12px;
+      color: #176342;
+      font-size: .86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .formula {
+      display: block;
+      margin: 0 0 14px;
+      color: #087b4a;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .equation-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .equation-controls label {
+      color: #3e6856;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    select,
+    input,
+    button {
+      font: inherit;
+    }
+
+    select {
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px solid #bdd9cb;
+      border-radius: 9px;
+      background: #fff;
+      color: #254e3c;
+    }
+
+    .coefficient-fields {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .coefficient-fields > div {
+      min-width: 0;
+    }
+
+    .coefficient-fields label {
+      display: block;
+      margin-bottom: 5px;
+      color: #176342;
+      font-size: .78rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .coefficient-fields input {
+      width: 100%;
+      min-width: 0;
+      min-height: 41px;
+      padding: 7px 5px;
+      border: 1px solid #c5e1d2;
+      border-radius: 9px;
+      background: #fff;
+      color: #233b32;
+      text-align: center;
+    }
+
+    select:focus,
+    input:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgb(42 115 195 / 35%);
+      outline-offset: 2px;
+    }
+
+    .solve-button {
+      display: block;
+      min-height: 42px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #159868, #08764d);
+      box-shadow: 0 5px 12px rgb(17 134 91 / 20%);
+      color: #fff;
+      cursor: pointer;
+      font-size: .86rem;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .solve-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgb(17 134 91 / 28%);
+    }
+
+    .result {
+      min-height: 26px;
+      margin: 12px 0 0;
+      color: #176342;
+      font-size: .82rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .result[data-state="error"] {
+      color: #b32837;
+    }
+
+    .ellipse-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .ellipse-card .math-label {
+      margin-bottom: 13px;
+      font-size: .9rem;
+    }
+
+    .ellipse-formula {
+      margin: 0 0 15px;
+      color: #087b4a;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .ellipse-facts {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid #d9ebe1;
+      color: #50665b;
+      font-size: .82rem;
+      list-style: none;
+    }
+
+    .ellipse-facts strong {
+      color: #176342;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 16px 8px 4px;
+      border-top: 1px solid #dce5f0;
+      color: #65758b;
+      font-size: .83rem;
+      text-align: center;
+    }
+
+    @keyframes enter-up {
+      from {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes twinkle {
+      from {
+        transform: scale(.82);
+        opacity: .5;
+      }
+
+      to {
+        transform: scale(1.13);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 340px;
+        grid-template-columns: 1fr .78fr;
+        padding: 36px 30px;
+      }
+
+      .hero-art {
+        min-height: 220px;
+      }
+
+      .topic {
+        padding: 21px;
+      }
+
+      .math-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner,
+      .page-wrap {
+        width: min(100% - 28px, 1100px);
+      }
+
+      .topbar-inner {
+        min-height: 60px;
+      }
+
+      .top-nav {
+        gap: 8px;
+        font-size: .76rem;
+      }
+
+      .top-nav a {
+        white-space: nowrap;
+      }
+
+      .brand {
+        font-size: .82rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 32px 25px 20px;
+        border-radius: 22px;
+      }
+
+      .hero h1 {
+        max-width: 460px;
+        font-size: clamp(2rem, 9vw, 2.8rem);
+      }
+
+      .hero-copy > p {
+        margin-bottom: 18px;
+        font-size: .94rem;
+      }
+
+      .hero-art {
+        min-height: 190px;
+      }
+
+      .hero-art svg {
+        width: min(78%, 280px);
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .topic {
+        padding: 20px;
+        border-radius: 17px;
+      }
+
+      .member-card {
+        grid-row: auto;
+      }
+
+      .member-list {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .math-topic {
+        grid-column: auto;
+      }
+
+      .math-intro {
+        margin-left: 0;
+      }
+
+      .solver-card,
+      .ellipse-card {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand {
+        font-size: .8rem;
+      }
+
+      .top-nav {
+        gap: 9px;
+        font-size: .72rem;
+      }
+
+      .page-wrap {
+        margin-top: 18px;
+      }
+
+      .hero {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .coefficient-fields {
+        gap: 5px;
+      }
+
+      .coefficient-fields input {
+        font-size: .84rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Nhóm 6, đầu trang">
+        <span class="brand-mark" aria-hidden="true">6</span>
+        <span>NHÓM 6 · 12A2</span>
+      </a>
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a href="#members">Thành viên</a>
+        <a href="#colors">Màu sắc</a>
+        <a href="#math">Góc toán</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="hero-badge">Lớp 12A2 · THPT Hoàng Diệu</span>
+        <h1 id="page-title">GIỚI THIỆU NHÓM TIN HỌC 12A2</h1>
+        <p>Cùng nhau học hỏi, sáng tạo và chinh phục những ý tưởng mới — mỗi thành viên là một mảnh ghép của Nhóm 6.</p>
+        <a class="hero-link" href="#members">Gặp gỡ các thành viên <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 420 320" role="img" aria-labelledby="art-title art-description">
+          <title id="art-title">Minh họa quyển sách và hình học</title>
+          <desc id="art-description">Quyển sách mở cùng các hình tròn, ngôi sao và công thức toán học.</desc>
+          <defs>
+            <linearGradient id="book-page" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff"/>
+              <stop offset="1" stop-color="#e5efff"/>
+            </linearGradient>
+            <linearGradient id="book-cover" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#75d9ba"/>
+              <stop offset="1" stop-color="#21a77f"/>
+            </linearGradient>
+            <linearGradient id="note-card" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff5d6"/>
+              <stop offset="1" stop-color="#ffe2a0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="220" cy="159" r="124" fill="#fff" opacity=".08"/>
+          <ellipse cx="215" cy="267" rx="130" ry="19" fill="#102f60" opacity=".23"/>
+          <g class="float-art-slow">
+            <ellipse cx="216" cy="155" rx="148" ry="78" fill="none" stroke="#a8c8ff" stroke-dasharray="4 9" stroke-width="2" transform="rotate(-14 216 155)"/>
+            <circle class="twinkle" cx="81" cy="111" r="7" fill="#ffdb78"/>
+            <circle cx="356" cy="205" r="6" fill="#ff8f9c"/>
+          </g>
+          <g class="float-art">
+            <rect x="278" y="36" width="92" height="65" rx="15" fill="url(#note-card)" transform="rotate(9 278 36)"/>
+            <text x="322" y="72" fill="#7c5a19" font-family="Georgia,serif" font-size="21" font-weight="700" text-anchor="middle">x² + y²</text>
+            <text x="322" y="91" fill="#7c5a19" font-family="Georgia,serif" font-size="14" text-anchor="middle">= r²</text>
+          </g>
+          <g class="float-art-slow">
+            <circle cx="100" cy="210" r="28" fill="#f49ca7"/>
+            <text x="100" y="219" fill="#fff" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">π</text>
+          </g>
+          <g class="float-art">
+            <path d="M91 139c38-14 72-10 108 12v94c-35-21-72-26-108-12z" fill="url(#book-page)" stroke="#d8e5f8" stroke-width="3"/>
+            <path d="M199 151c35-22 72-26 108-12v94c-36-14-73-9-108 12z" fill="#fff" stroke="#d8e5f8" stroke-width="3"/>
+            <path d="M199 151v94" stroke="#a9c1e1" stroke-width="3"/>
+            <path d="M112 166c21-7 43-6 65 3M112 184c21-7 43-6 65 3M112 202c21-7 43-6 65 3" fill="none" stroke="#9db4d5" stroke-linecap="round" stroke-width="4"/>
+            <path d="M221 169c22-7 44-8 66-2M221 188c22-7 44-8 66-2M221 207c22-7 44-8 66-2" fill="none" stroke="#9db4d5" stroke-linecap="round" stroke-width="4"/>
+            <path d="M86 238c38-16 77-11 113 10v13c-37-21-75-24-113-8zM199 248c37-21 75-26 113-10v15c-38-16-76-13-113 8z" fill="url(#book-cover)"/>
+            <path d="M197 150v97" stroke="#2d8e77" stroke-linecap="round" stroke-width="5"/>
+          </g>
+          <path class="twinkle" d="m349 130 5 11 12 1-9 8 3 12-11-7-10 7 3-12-9-8 12-1z" fill="#ffdb78"/>
+          <circle class="twinkle" cx="132" cy="81" r="5" fill="#8de5c5"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="section-grid">
+      <section class="topic intro-card" aria-labelledby="intro-title">
+        <h2 id="intro-title"><span class="topic-number">01</span> GIỚI THIỆU NHÓM</h2>
+        <p class="intro-message">Bảy cá tính, chung một tinh thần ham học hỏi và luôn sẵn sàng cùng nhau tiến bộ.</p>
+        <span class="intro-highlight">DANH SÁCH THÀNH VIÊN NHÓM</span>
+      </section>
+
+      <section class="topic member-card" id="members" aria-labelledby="members-title">
+        <h2 id="members-title"><span class="topic-number">02</span> DANH SÁCH THÀNH VIÊN</h2>
+        <ol class="member-list">
+          <li><span class="member-name">Phan Lê Khánh Toàn</span><span class="member-role">Trưởng nhóm</span></li>
+          <li><span class="member-name">Trần Bảo Khang</span><span class="member-role">Thiết kế web</span></li>
+          <li><span class="member-name">Trần Chí Khâm</span><span class="member-role">Thiết kế web</span></li>
+          <li><span class="member-name">Phương Vĩnh Long</span><span class="member-role">Thiết kế hình ảnh</span></li>
+          <li><span class="member-name">Đào Thành Đạt</span><span class="member-role">Thiết kế hình ảnh</span></li>
+          <li><span class="member-name">Lâm Bảo Bình</span><span class="member-role">Biên tập nội dung</span></li>
+          <li><span class="member-name">Võ Anh Khoa</span><span class="member-role">Biên tập nội dung</span></li>
+        </ol>
+        <h3 class="list-label">DANH SÁCH KÝ HIỆU ĐẦU DÒNG</h3>
+        <ul class="group-bullets">
+          <li>Đoàn kết</li>
+          <li>Chia sẻ</li>
+          <li>Cùng tiến bộ</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="colors" aria-labelledby="color-title">
+        <h2 id="color-title"><span class="topic-number">03</span> MÀU SẮC</h2>
+        <div class="color-samples">
+          <div class="color-line red-text"><span class="color-dot" aria-hidden="true"></span>Dòng 1: Đây là dòng chữ màu đỏ.</div>
+          <div class="color-line blue-text"><span class="color-dot" aria-hidden="true"></span>Dòng 2: Đây là dòng chữ màu xanh.</div>
+        </div>
+      </section>
+
+      <section class="topic math-topic" id="math" aria-labelledby="math-title">
+        <h2 id="math-title"><span class="topic-number">04</span> GÓC TOÁN HỌC</h2>
+        <p class="math-intro">Thử nhập hệ số và khám phá nghiệm của phương trình bậc 1 đến bậc 4.</p>
+        <div class="math-layout">
+          <div class="solver-card">
+            <p class="math-label">Phương trình bậc hai</p>
+            <div class="formula" aria-label="a x bình phương cộng b x cộng c bằng không">ax² + bx + c = 0</div>
+            <form id="equation-form" novalidate>
+              <div class="equation-controls">
+                <label for="degree">Chọn bậc phương trình</label>
+                <select id="degree" name="degree">
+                  <option value="1">Bậc 1</option>
+                  <option value="2" selected>Bậc 2</option>
+                  <option value="3">Bậc 3</option>
+                  <option value="4">Bậc 4</option>
+                </select>
+              </div>
+              <div class="coefficient-fields" id="coefficient-fields"></div>
+              <button class="solve-button" type="submit">Tìm nghiệm</button>
+              <p class="result" id="result" role="status" aria-live="polite">Nhập các hệ số rồi chọn Tìm nghiệm.</p>
+            </form>
+          </div>
+
+          <div class="ellipse-card">
+            <p class="math-label">Phương trình chính tắc của elip</p>
+            <p class="ellipse-formula">x²/a² + y²/b² = 1</p>
+            <ul class="ellipse-facts">
+              <li><strong>Tâm:</strong> O(0;0)</li>
+              <li><strong>Tiêu điểm:</strong> F<sub>1</sub>(-c;0), F<sub>2</sub>(c;0)</li>
+              <li><strong>Tiêu cự:</strong> F<sub>1</sub>F<sub>2</sub> = 2c</li>
+              <li><strong>Công thức:</strong> c² = a² - b²</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>Nhóm 6 - Lớp 12A2 - THPT Hoàng Diệu</footer>
+  </main>
+
+  <script>
+    const degreeSelect = document.querySelector("#degree");
+    const coefficientFields = document.querySelector("#coefficient-fields");
+    const result = document.querySelector("#result");
+    const form = document.querySelector("#equation-form");
+    const defaults = { 1: [2, -4], 2: [1, -3, 2], 3: [1, -6, 11, -6], 4: [1, -10, 35, -50, 24] };
+
+    function renderCoefficients() {
+      const degree = Number(degreeSelect.value);
+      const powers = Array.from({ length: degree + 1 }, (_, index) => degree - index);
+      const subscripts = "₀₁₂₃₄";
+      coefficientFields.replaceChildren();
+
+      powers.forEach((power, index) => {
+        const wrapper = document.createElement("div");
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        const id = `coefficient-${power}`;
+        label.htmlFor = id;
+        label.textContent = `a${subscripts[power]}`;
+        input.id = id;
+        input.name = id;
+        input.type = "number";
+        input.step = "any";
+        input.inputMode = "decimal";
+        input.required = true;
+        input.value = defaults[degree][index];
+        input.setAttribute("aria-label", power === 0 ? "Hệ số tự do" : `Hệ số của x mũ ${power}`);
+        wrapper.append(label, input);
+        coefficientFields.append(wrapper);
+      });
+      result.textContent = "Nhập các hệ số rồi chọn Tìm nghiệm.";
+      result.removeAttribute("data-state");
+    }
+
+    const complex = (re, im = 0) => ({ re, im });
+    const add = (left, right) => complex(left.re + right.re, left.im + right.im);
+    const subtract = (left, right) => complex(left.re - right.re, left.im - right.im);
+    const multiply = (left, right) => complex(left.re * right.re - left.im * right.im, left.re * right.im + left.im * right.re);
+    const divide = (left, right) => {
+      const denominator = right.re * right.re + right.im * right.im;
+      return complex((left.re * right.re + left.im * right.im) / denominator, (left.im * right.re - left.re * right.im) / denominator);
+    };
+    const magnitude = (value) => Math.hypot(value.re, value.im);
+
+    function evaluatePolynomial(coefficients, x) {
+      return coefficients.reduce((value, coefficient) => add(multiply(value, x), complex(coefficient)), complex(0));
+    }
+
+    function findRoots(coefficients) {
+      const degree = coefficients.length - 1;
+      const leading = coefficients[0];
+      const normalized = coefficients.map((coefficient) => coefficient / leading);
+      const radius = 1 + Math.max(...normalized.slice(1).map(Math.abs));
+      let roots = Array.from({ length: degree }, (_, index) => {
+        const angle = (2 * Math.PI * (index + 0.25)) / degree;
+        return complex(radius * Math.cos(angle), radius * Math.sin(angle));
+      });
+
+      for (let iteration = 0; iteration < 2000; iteration += 1) {
+        let largestChange = 0;
+        const nextRoots = roots.map((root, index) => {
+          const denominator = roots.reduce((product, other, otherIndex) => (
+            otherIndex === index ? product : multiply(product, subtract(root, other))
+          ), complex(1));
+          if (magnitude(denominator) < 1e-24) {
+            return add(root, complex(1e-8 * (index + 1), -1e-8));
+          }
+          const change = divide(evaluatePolynomial(normalized, root), denominator);
+          largestChange = Math.max(largestChange, magnitude(change));
+          return subtract(root, change);
+        });
+        roots = nextRoots;
+        if (largestChange < 1e-11) {
+          return roots;
+        }
+      }
+      const accurate = roots.every((root) => magnitude(evaluatePolynomial(normalized, root)) < 1e-7);
+      if (!accurate) {
+        throw new Error("Chưa tìm được nghiệm ổn định. Hãy kiểm tra hệ số hoặc thử lại.");
+      }
+      return roots;
+    }
+
+    function formatNumber(value) {
+      const rounded = Math.abs(value) < 0.0000005 ? 0 : Number(value.toFixed(6));
+      return String(rounded);
+    }
+
+    function formatRoot(root) {
+      const real = Math.abs(root.re) < 0.0000005 ? 0 : root.re;
+      const imaginary = Math.abs(root.im) < 0.0000005 ? 0 : root.im;
+      if (imaginary === 0) return formatNumber(real);
+      const imaginaryPart = `${formatNumber(Math.abs(imaginary))}i`;
+      if (real === 0) return imaginary < 0 ? `-${imaginaryPart}` : imaginaryPart;
+      return `${formatNumber(real)} ${imaginary < 0 ? "−" : "+"} ${imaginaryPart}`;
+    }
+
+    degreeSelect.addEventListener("change", renderCoefficients);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const degree = Number(degreeSelect.value);
+      const powers = Array.from({ length: degree + 1 }, (_, index) => degree - index);
+      const coefficients = powers.map((power) => {
+        const input = document.querySelector(`#coefficient-${power}`);
+        return input.value.trim() === "" ? Number.NaN : Number(input.value);
+      });
+
+      if (!coefficients.every(Number.isFinite)) {
+        result.textContent = "Vui lòng nhập một số hợp lệ cho tất cả hệ số.";
+        result.dataset.state = "error";
+        return;
+      }
+      if (coefficients[0] === 0) {
+        result.textContent = "Hệ số của bậc cao nhất phải khác 0. Hãy chọn bậc thấp hơn nếu cần.";
+        result.dataset.state = "error";
+        return;
+      }
+
+      try {
+        const roots = findRoots(coefficients).sort((left, right) => (
+          left.re - right.re || left.im - right.im
+        ));
+        result.textContent = `Nghiệm gần đúng: ${roots.map((root, index) => `x${index + 1} = ${formatRoot(root)}`).join("; ")}`;
+        result.dataset.state = "success";
+      } catch (error) {
+        result.textContent = error.message;
+        result.dataset.state = "error";
+      }
+    });
+
+    renderCoefficients();
+  </script>
+</body>
+</html>
